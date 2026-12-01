@@ -17,7 +17,7 @@ var pageTmpl = template.Must(template.New("page").Parse(`<!DOCTYPE html>
   h1 { margin-top: 0; font-size: 24px; }
   label { display: block; margin-bottom: 16px; font-size: 14px; color: #333; }
   input, select { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px; font-size: 16px; }
-  .submit { font-size: 14px; padding: 6px 12px; background: #6b7280; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+  .submit { font-size: 18px; font-weight: 600; padding: 12px 28px; background: #2563eb; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
   .result { margin-top: 24px; font-size: 20px; }
   .error { margin-top: 24px; color: #b91c1c; }
 </style>
