@@ -15,9 +15,10 @@ var pageTmpl = template.Must(template.New("page").Parse(`<!DOCTYPE html>
   body { font-family: system-ui, sans-serif; background: #f4f5f7; margin: 0; padding: 48px; }
   main { max-width: 420px; margin: 0 auto; background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); }
   h1 { margin-top: 0; font-size: 24px; }
-  label { display: block; margin-bottom: 16px; font-size: 14px; color: #333; }
+  form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: end; }
+  label { margin: 0; font-size: 14px; color: #333; }
   input, select { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px; font-size: 16px; }
-  .submit { font-size: 18px; padding: 12px 24px; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+  .submit { font-size: 18px; padding: 12px 24px; background: #15803d; color: #fff; border: none; border-radius: 4px; cursor: pointer; grid-column: 1 / -1; justify-self: center; }
   .result { margin-top: 24px; font-size: 20px; }
   .error { margin-top: 24px; color: #b91c1c; }
 </style>
