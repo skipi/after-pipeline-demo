@@ -104,3 +104,35 @@ func TestHistoryProto(t *testing.T) {
 		t.Errorf("got %v", items)
 	}
 }
+
+func TestPage(t *testing.T) {
+	cases := []struct {
+		query string
+		code  int
+		want  string
+	}{
+		{"", http.StatusOK, `<button class="submit" type="submit">Calculate</button>`},
+		{"?a=6&op=mul&b=7", http.StatusOK, "Result: <strong>42</strong>"},
+		{"?a=1.5&op=add&b=2", http.StatusOK, "Result: <strong>3.5</strong>"},
+		{"?a=1&op=sub&b=3", http.StatusOK, "Result: <strong>-2</strong>"},
+		{"?a=1&op=div&b=4", http.StatusOK, "Result: <strong>0.25</strong>"},
+		{"?a=1&op=div&b=0", http.StatusBadRequest, "division by zero"},
+		{"?a=x&op=add&b=1", http.StatusBadRequest, "first number is not a number"},
+		{"?a=1&op=add&b=", http.StatusBadRequest, "second number is not a number"},
+		{"?a=1&op=pow&b=2", http.StatusBadRequest, "unknown operation"},
+		{"?a=%3Cscript%3E&op=add&b=1", http.StatusBadRequest, `value="&lt;script&gt;"`},
+	}
+	mux := newMux(newServer())
+	for _, c := range cases {
+		rec := do(t, mux, httptest.NewRequest("GET", "/"+c.query, nil))
+		if rec.Code != c.code || !strings.Contains(rec.Body.String(), c.want) {
+			t.Errorf("GET /%s: %d, want %d and %q in\n%s", c.query, rec.Code, c.code, c.want, rec.Body.String())
+		}
+	}
+	if rec := do(t, mux, httptest.NewRequest("GET", "/?a=2&op=mul&b=3", nil)); !strings.Contains(rec.Body.String(), `<option value="mul" selected>`) {
+		t.Error("the chosen operation is not kept selected")
+	}
+	if rec := do(t, mux, httptest.NewRequest("GET", "/missing", nil)); rec.Code != http.StatusNotFound {
+		t.Errorf("GET /missing: %d, want 404", rec.Code)
+	}
+}

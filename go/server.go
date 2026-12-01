@@ -47,6 +47,7 @@ type result struct {
 
 func newMux(s *server) *http.ServeMux {
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /{$}", page)
 	mux.HandleFunc("GET /eval", s.eval)
 	mux.HandleFunc("POST /batch", s.batch)
 	mux.HandleFunc("POST /formula", s.formula)
